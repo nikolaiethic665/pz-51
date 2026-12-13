@@ -38,8 +38,15 @@ export default function App() {
       <p className="lead">Один компонент — много карточек.</p>
       <EventCount count={events.length} />
       <section className="grid" aria-label="Список событий">
-        {/* TODO 1: отобразите массив events через map и EventCard, используйте key={event.id} */}
-        <p className="muted">Карточки появятся после выполнения задания.</p>
+        {events.map((event) => (
+          <EventCard
+            key={event.id}
+            title={event.title}
+            date={event.date}
+            place={event.place}
+            category={event.category}
+          />
+        ))}
       </section>
     </main>
   );
